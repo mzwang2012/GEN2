@@ -1,0 +1,96 @@
+%% Read (1) ERA5 data and (2) Free-running / nudged E3SM data or emulator data
+% store as a single hdf5 file
+clear;
+close all;
+
+flag_correct = 1; % 1 for correcting mean & std
+                  % 2 for quantile matching
+tau = 6;
+tau_hrs = tau;
+n_mode = 500;
+folder_train = 'train_79_18_lag040/';
+folder_output = strcat('/home/x-mwang8/data_proj_mth24/MW_nudging/ERA5/DM_Results/',folder_train);
+% read data from startYear to endYear
+startYear = 1979;
+endYear = 2018;
+
+var_list = 'UVTQ';
+
+folder_cr = strcat('/home/x-mwang8/data_proj_mth24/MW_nudging/ERA5/nudging_data_UVTQ_3hr/',...
+        folder_train);
+
+n_years = endYear - startYear + 1;
+n_var = length(var_list);
+
+nsteps = 365*8;
+
+if(flag_correct == 1)
+    % Local standard deviation matching
+    filehead_f = strcat('sEM',num2str(n_mode,'%d'),'F_LSnudged_Tau',num2str(tau,'%02d'),'_Struct/',...
+                 'sEM',num2str(n_mode,'%d'),'F_LSnudged_Tau',num2str(tau,'%02d'),'_');
+elseif(flag_corret == 2)
+    % local quantile matching
+    filehead_f = strcat('sEM',num2str(n_mode,'%d'),'F_LQnudged_Tau',num2str(tau,'%02d'),'_Struct/',...
+                 'sEM',num2str(n_mode,'%d'),'F_LQnudged_Tau',num2str(tau,'%02d'),'_');
+else
+    disp('flag_correct must be 1 or 2!!!');
+    return;
+end
+load('clim_grid.mat');
+[n_lon,n_lat] = size(lon_struct);
+
+%%
+for currentYear = startYear:endYear
+    disp(currentYear);
+    currentDate = datetime(currentYear,1,1);
+
+    % read data
+    file_cr = strcat(folder_cr,'sEM',num2str(n_mode,'%d'),'F_Free_Level71_Year',...
+        num2str(currentYear,'%d'),'_240x120_k4.nc');
+    file_nu = strcat(folder_cr,'sEM',num2str(n_mode,'%d'),'F_Nudged_Tau',...
+        num2str(tau,'%02d'),'_Level71_Year',...
+        num2str(currentYear,'%d'),'_240x120_k4.nc');
+        data_rnu = zeros(n_lon,n_lat,nsteps,n_var);
+    for m = 1:n_var
+        data_cr = ncread(file_cr,var_list(m));
+        data_nu = ncread(file_nu,var_list(m));
+        if(flag_correct == 1)
+            % Compute mean and std
+            mean_cr = mean(data_cr,3);
+            mean_nu = mean(data_nu,3);
+            std_cr = std(data_cr,[],3);
+            std_nu = std(data_nu,[],3);
+            data_rnu(:,:,:,m) = ((data_nu - mean_nu)./std_nu .* std_cr) + mean_cr;
+        elseif(flag_correct == 2)
+            for j = 1:n_lat
+                for i = 1:n_lon
+                    rnu_tmp = quantileMatch(squeeze(data_nu(i,j,:)),squeeze(data_cr(i,j,:)));
+                    data_rnu(i,j,:,m) = reshape(rnu_tmp,[1,1,nsteps,1]);
+                end
+            end
+        end
+    end
+    
+
+    file_output = strcat(folder_output,filehead_f,'Level71_Year',num2str(currentYear,'%d'),'_240x120_k4.nc');
+    if(~exist(file_output))
+        disp('writing netcdf file...');
+        nccreate(file_output,'lat_struct','Dimensions',{"Nlon",n_lon,"Nlat",n_lat},'format','netcdf4');
+        ncwrite(file_output,'lat_struct',lat_struct);
+        nccreate(file_output,'lon_struct','Dimensions',{"Nlon",n_lon,"Nlat",n_lat});
+        ncwrite(file_output,'lon_struct',lon_struct);
+        nccreate(file_output,'U','Dimensions',{"Nlon",n_lon,"Nlat",n_lat,"time",nsteps});
+        ncwrite(file_output,'U',data_rnu(:,:,:,1));
+        nccreate(file_output,'V','Dimensions',{"Nlon",n_lon,"Nlat",n_lat,"time",nsteps});
+        ncwrite(file_output,'V',data_rnu(:,:,:,2));
+        nccreate(file_output,'T','Dimensions',{"Nlon",n_lon,"Nlat",n_lat,"time",nsteps});
+        ncwrite(file_output,'T',data_rnu(:,:,:,3));
+        nccreate(file_output,'Q','Dimensions',{"Nlon",n_lon,"Nlat",n_lat,"time",nsteps});
+        ncwrite(file_output,'Q',data_rnu(:,:,:,4));
+    
+        nccreate(file_output,'tau');
+        ncwrite(file_output,'tau',tau_hrs);
+        nccreate(file_output,'tau_units','DataType','char');
+        ncwrite(file_output,'tau_units','h');
+    end
+end

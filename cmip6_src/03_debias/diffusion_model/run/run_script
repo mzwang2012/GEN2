@@ -1,0 +1,24 @@
+#!/bin/sh -l
+
+#SBATCH -J 3.4sample
+#SBATCH -o 3.4sample_%j.out
+#SBATCH -e 3.4sample_%j.err
+#SBATCH -A mth240010-gpu 
+#SBATCH -p gpu-debug
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --gpus-per-node=1
+##SBATCH --mem=80G 
+#SBATCH --time=0:30:00
+#SBATCH --mail-type=end
+#SBATCH --mail-user=mzwang@mit.edu
+
+date
+##module load julia
+julia --version
+##julia --project -e 'using Pkg; Pkg.instantiate(); include("training_context.jl"); main()' 
+##julia --project -e 'using Pkg; Pkg.instantiate(); include("analysis_context_loop_test.jl"); main()' 
+julia --project -e 'using Pkg; Pkg.instantiate(); include("analysis_context_loop.jl"); main()'
+##julia --project -e 'using Pkg; Pkg.instantiate(); include("training_and_analysis.jl")' 
+##julia --project training.jl Experiment_512x512.toml
+date

@@ -7,16 +7,16 @@
 
 % Input/output paths
 %folder_raw = '/net/fs06/d3/lutjens/bc3/data/raw/CMIP6/MPI-ESM1-2-LR/';
-folder_output = '../../data/pca_global_ens01/'; % PCA modes stored location
-folder_clim = '../../data/pca_global_ens01/'; % climatological mean stored location
-folder_plot = '../../figs/'; % figures stored location
+folder_output = '../../cmip6_data/pca_global_ens01/'; % PCA modes stored location
+folder_clim = '../../cmip6_data/pca_global_ens01/'; % climatological mean stored location
+folder_plot = '../../cmip6_figs/'; % figures stored location
 folder_sEM_output = folder_output; % Emulator output stored location
 % output file name
 file_clim_mean = strcat(folder_clim,'MPI_surface_Clim_Mean_Year_1950_2100_240x120_k4.nc');
 file_mode = strcat(folder_output,'modes_tquv_1950_2100.mat');
 
 % Grid file containing variables: lon, lat
-grid_file = '../../data/clim_grid.mat';
+grid_file = '../../cmip6_data/clim_grid.mat';
 
 % Ensemble member range (inclusive)
 mem_start = 1;
