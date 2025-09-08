@@ -1,5 +1,18 @@
-# Stochastic emulator and ML debiasing code for MPI model
+# GEN2: A Generative Prediction-Correction Framework for Long-time Emulations of Spatially-Resolved Climate Extremes
 
+Mengze Wang, Benedikt Barthel Sorensen, Themistoklis Sapsis
+Reference: https://arxiv.org/abs/2508.15196
+
+
+## File structure:
+
+era5_src/    code for emulating ERA5 data
+cmip6_src/   code for emulating CMIP6 data
+cmip6_data/  sample data for running part of the CMIP6 code
+cmip6_figs/  sample figures for CMIP6
+GEN2_plotting_data/
+
+## Instructions for the source code (use cmip6_src/ as an example)
 ### 00_preprocess/
 
 **Input:**  
@@ -116,8 +129,10 @@ julia --project -e 'using Pkg; Pkg.instantiate(); include("analysis_context_loop
 Convert the hdf5 file to netcdf file for each year and ensemble member.
 
 ### 04_postprocess/
+
 **Input**
 Reference data, free-running emulation fields, debiased fields
+
 **Output**
 Local Statistics, PDFs, two-point correlations, etc.
 
