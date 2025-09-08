@@ -6,11 +6,11 @@ Reference: https://arxiv.org/abs/2508.15196
 
 ## File structure:
 
-era5_src/    code for emulating ERA5 data
-cmip6_src/   code for emulating CMIP6 data
-cmip6_data/  sample data for running part of the CMIP6 code
-cmip6_figs/  sample figures for CMIP6
-GEN2_plotting_data/
+### era5_src/    code for emulating ERA5 data
+### cmip6_src/   code for emulating CMIP6 data
+### cmip6_data/  sample data for running part of the CMIP6 code
+### cmip6_figs/  sample figures for CMIP6
+### GEN2_plotting_data/
 
 ## Instructions for the source code (use cmip6_src/ as an example)
 ### 00_preprocess/
