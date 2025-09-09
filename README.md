@@ -3,7 +3,6 @@
 Mengze Wang, Benedikt Barthel Sorensen, Themistoklis Sapsis
 Reference: https://arxiv.org/abs/2508.15196
 
-
 ## File structure:
 
 ### era5_src/    
@@ -16,6 +15,14 @@ sample data for running part of the CMIP6 code
 sample figures for CMIP6
 ### GEN2_plotting_data/
 statistics data and scripts for making figures in the manuscript
+
+### _Example scripts that can run on a laptop:_
+cmip6_src/01_sEM/emulation_rom.m        _Free-running emulation_
+cmip6_src/02_nudge/emulation_nudge.m    _Nudged emulation_
+GEN2_plotting_data/Plotting_Scripts/*.m    _Generating plots in the manuscript_
+
+Note: GEN2_paper_plots_regional_pdfs.m require reading larger data files, which are available here:
+https://www.dropbox.com/scl/fo/scfvywk1nwywbu9c4h9cr/AFKXuhon7LXTRLbaX7WAIVQ?rlkey=ung4whj3omtf2w3zwsk18q608&dl=0
 
 ## Instructions for the source code (use cmip6_src/ as an example)
 ### 00_preprocess/
@@ -140,5 +147,3 @@ Reference data, free-running emulation fields, debiased fields
 
 **Output**
 Local Statistics, PDFs, two-point correlations, etc.
-
-### 05_plot/
