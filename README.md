@@ -17,11 +17,11 @@ sample figures for CMIP6
 statistics data and scripts for making figures in the manuscript
 
 ### _Example scripts that can run on a laptop:_
-cmip6_src/01_sEM/emulation_rom.m        _Free-running emulation_
-cmip6_src/02_nudge/emulation_nudge.m    _Nudged emulation_
-GEN2_plotting_data/Plotting_Scripts/*.m    _Generating plots in the manuscript_
+cmip6_src/01_sEM/emulation_rom.m        _Free-running emulation_  <br>
+cmip6_src/02_nudge/emulation_nudge.m    _Nudged emulation_  <br>
+GEN2_plotting_data/Plotting_Scripts/*.m    _Generating plots in the manuscript_  <br>
 
-Note: GEN2_paper_plots_regional_pdfs.m require reading larger data files, which are available here:
+Note: GEN2_paper_plots_regional_pdfs.m require reading larger data files, which are available here: <br>
 https://www.dropbox.com/scl/fo/scfvywk1nwywbu9c4h9cr/AFKXuhon7LXTRLbaX7WAIVQ?rlkey=ung4whj3omtf2w3zwsk18q608&dl=0
 
 ## Instructions for the source code (use cmip6_src/ as an example)
