@@ -1,6 +1,6 @@
 clear
 close all
-clc
+%clc
 %% Inputs
 data_set = 'era5';
 year_start = 1979;
@@ -41,8 +41,8 @@ end
 units = {'m/s','m/s','K','g/kg'};
 vars = {'U','V','T','Q'};
 pf = [1,1,1,1000]; % Unit scaling factor - converts humidity kg/kg into g/kg
-City Cooridnates [latiude (N), longitude (E)]
-Hong Kong, Los Angeles, Boston, and Athens
+%City Cooridnates [latiude (N), longitude (E)]
+%Hong Kong, Los Angeles, Boston, and Athens
 coords{1} = [22.3193, 114.1694]; % Hong Kong
 coords{2} = [34.0549, -118.2426]; % Los Angeles
 coords{3} = [42.3555, -71.0565]; % Boston
@@ -124,7 +124,10 @@ for jv = var_inds
             % else
             %     title('GEN^2')
             % end
-            set(gca,"FontSize",fsp,'FontName','times','fontname',fname,'Colormap',redblue)
+            set(gca,"FontSize",fsp,'FontName','times','fontname',fname,'Colormap',redblue);
+            set(gcf,'Units','inches',...
+                'Position',[1 1 16 8],'PaperPosition',[0 0 18 9]);
+            print(strcat('../../cmip6_figs/two_point_',vars{jv}),'-djpeg','-r100');
             clear pdfs xaxis
         end
 
@@ -183,9 +186,12 @@ for jr = 1:length(coords)
             xlabel('lon.')
             ylabel('lat.')
             title(title_vec{jd});
-            set(gca,"FontSize",fsp,'FontName','times','fontname',fname,'Colormap',redblue)
+            set(gca,"FontSize",fsp,'FontName','times','fontname',fname,'Colormap',redblue);
+            set(gcf,'Units','inches',...
+                'Position',[1 1 16 8],'PaperPosition',[0 0 18 9]);
             clear pdfs xaxis
         end
     end
+    print(strcat('../../cmip6_figs/two_point_bias_',num2str(jr,'%d')),'-djpeg','-r100');
 end
-clear
+%clear
