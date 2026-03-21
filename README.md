@@ -7,27 +7,27 @@ Reference: https://arxiv.org/abs/2508.15196
 
 ### era5_src/    
 code for emulating ERA5 data
-### cmip6_src/   
+### mpi_uvtq_src/   
 code for emulating CMIP6 data
-### cmip6_data/  
+### mpi_uvtq_data/  
 sample data for running part of the CMIP6 code
-### cmip6_figs/  
+### mpi_uvtq_figs/  
 sample figures for CMIP6
 ### GEN2_plotting_data/
 statistics data and scripts for making figures in the manuscript
 
 ### _Example scripts that can run on a laptop:_
 _Free-running emulation:_  <br>
-cmip6_src/01_sEM/emulation_rom.m        <br>
+mpi_uvtq_src/01_sEM/emulation_rom.m        <br>
  _Nudged emulation:_  <br>
-cmip6_src/02_nudge/emulation_nudge.m     <br>
+mpi_uvtq_src/02_nudge/emulation_nudge.m     <br>
  _Generating plots in the manuscript:_  <br>
 GEN2_plotting_data/Plotting_Scripts/*.m    <br>
 
 Note: GEN2_paper_plots_regional_pdfs.m require reading larger data files, which are available here: <br>
 https://www.dropbox.com/scl/fo/scfvywk1nwywbu9c4h9cr/AFKXuhon7LXTRLbaX7WAIVQ?rlkey=ung4whj3omtf2w3zwsk18q608&dl=0
 
-## Instructions for the source code (use cmip6_src/ as an example)
+## Instructions for the source code (use mpi_uvtq_src/ as an example)
 ### 00_preprocess/
 
 **Input:**  

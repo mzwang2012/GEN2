@@ -12,7 +12,7 @@ folder_clim = '../../cnrm_uvtq_data/pca_global_ens01/'; % climatological mean st
 folder_plot = '../../cnrm_uvtq_figs/'; % figures stored location
 folder_sEM_output = folder_output; % Emulator output stored location
 % output file name
-file_clim_mean = strcat(folder_clim,'CNRM_SSP5_Level71_Clim_Mean_Year_1950_2100_240x120_k4.nc');
+file_clim_mean = strcat(folder_clim,'CNRM_surface_Clim_Mean_Year_1950_2100_240x120_k4.nc');
 file_mode = strcat(folder_output,'modes_tquv_1950_2100.mat');
 
 % Grid file containing variables: lon (circshifted to [-180,180)), lat

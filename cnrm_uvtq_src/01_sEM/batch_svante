@@ -1,5 +1,7 @@
 #!/bin/bash
-#SBATCH --job-name=s370
+#SBATCH --job-name=clim
+#SBATCH -o slurm_files/stdout.%j
+#SBATCH -e slurm_files/stderr.%j
 #SBATCH --time=48:00:00
 #SBATCH --partition=edr
 #SBATCH --nodes=1

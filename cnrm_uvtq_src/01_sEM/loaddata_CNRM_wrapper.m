@@ -24,7 +24,7 @@ function data_fullyear = loaddata_CNRM_wrapper(year_read,variable,param)
         case 'V'
             [~,data_fullyear] = cnrm_read_proj_UV(folder,scenario,'sfcWindmaxUV',year_read,n_lon,n_lat);
         case 'T'
-            data_fullyear = cnrm_read_proj_T(folder,scenario,'tas3hrmax',year_read,n_lon,n_lat);
+            data_fullyear = cnrm_read_proj_T(folder,scenario,'tasmax',year_read,n_lon,n_lat);
         case 'Q'
             data_fullyear = cnrm_read_proj_Q(folder,scenario,'huss',year_read,n_lon,n_lat);
     end
