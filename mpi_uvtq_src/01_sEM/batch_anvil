@@ -1,0 +1,43 @@
+#!/bin/sh -l
+#SBATCH --job-name=dm
+#SBATCH -o slurm_files/stdout.%j
+#SBATCH -e slurm_files/stderr.%j
+#SBATCH -A mth240010
+#SBATCH -p shared
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=32
+##SBATCH --ntasks-per-node=8
+#SBATCH --time=6:00:00
+##SBATCH --mail-type=end
+##SBATCH --mail-user=mzwang@mit.edu
+
+date
+module load matlab/R2023a
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_ERA5_to_netcdf"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_coeff_to_netcdf_40"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_stats_UVTQ_rd_0"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_stats_UVTQ_rd_1"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_stats_UVTQ_cr_0"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_stats_UVTQ_cr_1"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_stats_UVTQ_dm_0"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_stats_UVTQ_dm_1"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_pdf_UVTQ_rd"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_pdf_UVTQ_cr"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_pdf_UVTQ_dm"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_global_pdf_UVTQ"
+matlab -nodisplay -nosplash -nodesktop -r "phyML_local_fourier_UVTQ"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_regional_corr_x_rd"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_regional_corr_x_cr"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_regional_corr_x_dm"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_cov_UVTQ_rd"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_cov_UVTQ_cr"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_cov_UVTQ_dm"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_stats_time"
+##matlab -nodisplay -nosplash -nodesktop -r "nudging_run_rom"
+##matlab -nodisplay -nosplash -nodesktop -r "clim_mean_uvtq"
+##matlab -nodisplay -nosplash -nodesktop -r "pca_global_uvtq_coeff_40"
+##matlab -nodisplay -nosplash -nodesktop -r "pca_global_uvtq_verify"
+##matlab -nodisplay -nosplash -nodesktop -r "Lnudge_fullyear"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_regional_corr_x"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_kstest_UVTQ"
+date
