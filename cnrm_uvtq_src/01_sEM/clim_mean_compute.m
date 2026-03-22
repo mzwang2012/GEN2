@@ -4,7 +4,7 @@ close all;
 % Mode flag
 % 0: compute climatological mean
 % 1: compute global averaged standard deviation (uses previously saved means)
-flag = 0;
+flag = 1;
 % set flag = 0 first, then set to 1 to compute global averaged standard deviation
 
 %% User-specified parameters
@@ -73,6 +73,7 @@ if(flag == 0)
 elseif(flag == 1)
     %% compute globa averaged variance
     % degree to radian
+    disp('Computing global averaged standard deviation...');
     theta = 90 - lat;
     theta_rad = theta / 180 * pi;
     phi_rad = lon / 180 *pi;

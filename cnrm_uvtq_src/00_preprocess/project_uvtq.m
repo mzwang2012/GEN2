@@ -20,7 +20,7 @@ end
 
 % path to CMIP6 data
 folder = '/net/fs06/d3/CMIP6/CNRM-CM6-1-HR/';
-scenario = 'ssp585';
+scenario = 'ssp126';
 
 startYear = 2015;
 endYear = 2100;

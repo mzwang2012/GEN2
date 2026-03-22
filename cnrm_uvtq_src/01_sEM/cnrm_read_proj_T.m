@@ -9,10 +9,10 @@ function Tmx = cnrm_read_proj_T(folder,scenario,variable,currentYear,n_lon,n_lat
         return;
     elseif(currentYear >= 1950 && currentYear < 2015)
         filename = strcat(folder,'historical/',variable,...
-            '/240x120/tas3hrmax_day_240x120_historical_',num2str(currentYear),'.nc');
+            '/240x120/tasmax_day_240x120_historical_',num2str(currentYear),'.nc');
 	Tmx = ncread(filename,'tasmax',start,count);
     elseif(currentYear >= 2015 && currentYear <= 2100)
         filename = strcat(folder,scenario,'/',variable,...
-            '/240x120/tas3hrmax_day_240x120_',scenario,'_',num2str(currentYear),'.nc');
+            '/240x120/tasmax_day_240x120_',scenario,'_',num2str(currentYear),'.nc');
 	Tmx = ncread(filename,'tasmax',start,count);
     end

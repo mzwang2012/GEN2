@@ -6,7 +6,7 @@ close all;
 
 
 %% Initialization
-flag = 2;   % 1 for computing covariance matrix
+flag = 1;   % 1 for computing covariance matrix
             % 2 for eigen decomposition
 % set flag = 1 first to compute covariance matrix, 
 % then set to 2 to compute PCA modes
@@ -67,10 +67,10 @@ if(flag == 1)
         else
             param.scenario = scenario;
         end
-        U = loaddata_MPI_wrapper(year1,'U',param);
-        V = loaddata_MPI_wrapper(year1,'V',param);
-        T = loaddata_MPI_wrapper(year1,'T',param);
-        Q = loaddata_MPI_wrapper(year1,'Q',param);
+        U = loaddata_CNRM_wrapper(year1,'U',param);
+        V = loaddata_CNRM_wrapper(year1,'V',param);
+        T = loaddata_CNRM_wrapper(year1,'T',param);
+        Q = loaddata_CNRM_wrapper(year1,'Q',param);
         
         % subtract the mean field
         % 2D matrix S_mat will be multiplied by each slice of 3D Tmx
@@ -103,10 +103,10 @@ if(flag == 1)
             else
                 param.scenario = scenario;
             end
-            U = loaddata_MPI_wrapper(year2,'U',param);
-            V = loaddata_MPI_wrapper(year2,'V',param);
-            T = loaddata_MPI_wrapper(year2,'T',param);
-            Q = loaddata_MPI_wrapper(year2,'Q',param);
+            U = loaddata_CNRM_wrapper(year2,'U',param);
+            V = loaddata_CNRM_wrapper(year2,'V',param);
+            T = loaddata_CNRM_wrapper(year2,'T',param);
+            Q = loaddata_CNRM_wrapper(year2,'Q',param);
             
             % subtract the mean field
             % 2D matrix S_mat will be multiplied by each slice of 3D Tmx
@@ -179,10 +179,10 @@ elseif(flag == 2)
         else
             param.scenario = scenario;
         end
-        U = loaddata_MPI_wrapper(year1,'U',param);
-        V = loaddata_MPI_wrapper(year1,'V',param);
-        T = loaddata_MPI_wrapper(year1,'T',param);
-        Q = loaddata_MPI_wrapper(year1,'Q',param);
+        U = loaddata_CNRM_wrapper(year1,'U',param);
+        V = loaddata_CNRM_wrapper(year1,'V',param);
+        T = loaddata_CNRM_wrapper(year1,'T',param);
+        Q = loaddata_CNRM_wrapper(year1,'Q',param);
         
         % subtract the mean field
         % 2D matrix S_mat will be multiplied by each slice of 3D Tmx
