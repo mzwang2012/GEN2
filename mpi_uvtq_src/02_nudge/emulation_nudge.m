@@ -21,7 +21,7 @@ run('input_params.m');
 
 % Emulator configuration
 maxlag = 5;                                  % Maximum lag for correlation analysis. Unit: days
-tau = 1;                                     % Nudging time scale. Unit: day 
+tau = 4;                                     % Nudging time scale. Unit: day 
 scenario_train = scenario;                   % Scenario for training data  
 scenario_pred = 'ssp585';                    % Scenario for prediction
 n_ens_train = mem_end - mem_start + 1;       % Ensemble member used for training
@@ -30,7 +30,7 @@ n_mode_per_file = 50;                        % Number of modes per file
 flag_plot = true;                         % Whether to plot the results 
 
 % File paths (emulation-specific)
-folder_global_stats = '../../cmip6_data/global_stats/';
+folder_global_stats = '../../mpi_uvtq_data/global_stats/';
 
 % Coefficient file naming pattern (should match pca_global_coeff_compute.m output)
 coeff_historical_pattern = 'coeff_historical_%02d.mat';
@@ -185,8 +185,8 @@ rng(1);
 coeff_nu = rom_glbT_lin_mean_var_lagcorr_nudge(data_training, T_glb_train, T_glb_train, ...
                                                t_training, t_pred, maxlag, tau);
 
-file_nudge = fullfile(folder_sEM_output, sprintf('coeff_nu_lag%03d_%dmodes_%s_tau%.2f.mat', ...
-                                                 maxlag, n_mode, scenario, tau));
+file_nudge = fullfile(folder_sEM_output, sprintf('coeff_nu_lag%03d_tau%.2f_%dmodes_%s_mem%02d.mat', ...
+                                                 maxlag, tau, n_mode, scenario, l));
 save(file_nudge, 'coeff_nu', 'startYear', 'endYear', ...
      'maxlag', 'scenario', 'n_ens_train', 'tau', '-v7.3');
 fprintf('Nudging results saved to: %s\n', file_nudge);
