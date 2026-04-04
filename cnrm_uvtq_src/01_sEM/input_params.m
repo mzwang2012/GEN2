@@ -37,7 +37,7 @@ endYear = 2100;
 nsteps = 365;
 
 % Number of PCA modes kept
-n_mode = 10;
+n_mode = 1000;
 
 % Number of variables
 n_variables = 4;

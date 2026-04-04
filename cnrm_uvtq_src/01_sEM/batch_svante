@@ -15,6 +15,7 @@ module load matlab/2023a
 date
 ##matlab -nodisplay -nosplash -nodesktop -r "clim_mean_compute"
 matlab -nodisplay -nosplash -nodesktop -r "pca_global_mode_compute"
+matlab -nodisplay -nosplash -nodesktop -r "pca_global_mode_plot"
 ##matlab -nodisplay -nosplash -nodesktop -r "nc_global_tas_mean"
 ##matlab -nodisplay -nosplash -nodesktop -r "pca_global_uvtq_coeff_ssp585_40"
 ##matlab -nodisplay -nosplash -nodesktop -r "stats_global_coarse"

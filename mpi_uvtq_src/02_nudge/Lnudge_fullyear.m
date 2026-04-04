@@ -5,10 +5,10 @@ close all;
 
 flag_correct = 1; % 1 for correcting mean & std
                   % 2 for quantile matching
-tau = 6;
-tau_hrs = tau;
+tau = 4;
+tau_hrs = tau * 24;
 n_mode = 500;
-folder_output = strcat('/anvil/scratch/x-mwang8/CMIP6_MPI/DM_Results/');
+folder_output = strcat('/net/fs06/d3/mzwang/MPI_uvtq/DM_Results/');
 % read data from startYear to endYear
 startYear = 1950;
 endYear = 2100;
@@ -17,7 +17,8 @@ mem = 1;
 
 var_list = 'UVTQ';
 
-folder_cr = strcat('/anvil/scratch/x-mwang8/CMIP6_MPI/nudging_data_UVTQ/',scenario,'/');
+folder_cr = strcat('/net/fs06/d3/mzwang/MPI_uvtq/nudging_data_UVTQ/',scenario,'/');
+load('../../mpi_uvtq_data/clim_grid.mat');
 
 n_years = endYear - startYear + 1;
 n_var = length(var_list);
@@ -26,17 +27,24 @@ nsteps = 365;
 
 if(flag_correct == 1)
     % Local standard deviation matching
-    filehead_f = strcat(scenario,'F_LSnudged_Tau',num2str(tau,'%02d'),'_Struct/',...
-                        scenario,'F_LSnudged_Tau',num2str(tau,'%02d'),'_');
+    % create folder if it doesn't exist
+    folder_f = strcat(scenario,'F_LSnudged_Tau',num2str(tau_hrs,'%02d'),'_Struct/');
+    if(~exist(strcat(folder_output,folder_f),'dir'))
+        mkdir(strcat(folder_output,folder_f));
+    end
+    filehead_f = strcat(folder_f,scenario,'F_LSnudged_Tau',num2str(tau_hrs,'%02d'),'_');
 elseif(flag_correct == 2)
     % local quantile matching
-    filehead_f = strcat(scenario,'F_LQnudged_Tau',num2str(tau,'%02d'),'_Struct/',...
-                        scenario,'F_LQnudged_Tau',num2str(tau,'%02d'),'_');
+    folder_f = strcat(scenario,'F_LQnudged_Tau',num2str(tau_hrs,'%02d'),'_Struct/');
+    if(~exist(strcat(folder_output,folder_f),'dir'))
+        mkdir(strcat(folder_output,folder_f));
+    end
+    filehead_f = strcat(folder_f,scenario,'F_LQnudged_Tau',num2str(tau_hrs,'%02d'),'_');
 else
     disp('flag_correct must be 1 or 2!!!');
     return;
 end
-load('clim_grid.mat');
+
 n_lon = length(lon);
 n_lat = length(lat);
 [lat_struct,lon_struct] = meshgrid(lat,lon);
@@ -51,7 +59,7 @@ for currentYear = startYear:endYear
     file_cr = strcat(folder_cr,scenario,'F_Free_Level71_Year',...
         num2str(currentYear,'%d'),'_240x120_k4_r',num2str(l,'%02d'),'.nc');
     file_nu = strcat(folder_cr,scenario,'F_Nudged_Tau',...
-        num2str(tau,'%d'),'_Level71_Year',...
+        num2str(tau_hrs,'%d'),'_Level71_Year',...
         num2str(currentYear,'%d'),'_240x120_k4_r',num2str(l,'%02d'),'.nc');
     data_rnu = zeros(n_lon,n_lat,nsteps,n_var);
     for m = 1:n_var

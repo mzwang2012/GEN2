@@ -6,7 +6,7 @@ close all;
 
 
 %% Initialization
-flag = 1;   % 1 for computing covariance matrix
+flag = 2;   % 1 for computing covariance matrix
             % 2 for eigen decomposition
 % set flag = 1 first to compute covariance matrix, 
 % then set to 2 to compute PCA modes
