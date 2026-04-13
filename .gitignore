@@ -19,4 +19,6 @@ mpi_uvtq_data/sample_data/SSP585/ssp585F_Ref_Level71_Year1950_240x120_k4_r01.nc
 mpi_uvtq_data/pca_global_ens01/MPI_surface_Clim_Mean_Year_1950_2100_240x120_k4.nc
 cnrm_uvtq_src/00_preprocess/slurm_files/
 cnrm_uvtq_src/01_sEM/slurm_files/
+cnrm_uvtq_src/02_nudge/slurm_files/
+cnrm_uvtq_src/03_debias/normalize/slurm_files/
 cnrm_uvtq_data/pca_global_ens01/
