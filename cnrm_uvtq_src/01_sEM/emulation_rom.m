@@ -29,7 +29,7 @@ n_mode_per_file = 50;                        % Number of modes per file
 flag_plot = true;                         % Whether to plot the results 
 
 % File paths (emulation-specific)
-folder_global_stats = '../../cmip6_data/global_stats/';
+folder_global_stats = '../../cnrm_uvtq_data/global_stats/';
 
 % Coefficient file naming pattern (should match pca_global_coeff_compute.m output)
 coeff_historical_pattern = 'coeff_historical_%02d.mat';

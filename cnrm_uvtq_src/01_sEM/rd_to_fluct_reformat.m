@@ -4,9 +4,11 @@ close all;
 %% User-specified parameters
 
 % Input/output paths
-% folder_output = '/net/fs06/d3/mzwang/MPI_uvtq/nudging_data_UVTQ/';
-folder_output = '../../data/sample_data/';
-folder_clim = '../../data/pca_global_ens01/';
+folder_output = '/net/fs06/d3/mzwang/CNRM_uvtq/nudging_data_UVTQ/';
+% folder_output = '../../data/sample_data/';
+folder_clim = '/net/fs06/d3/mzwang/CNRM_uvtq/rom_output/'; % climatological mean stored location
+% Grid file containing variables: lon, lat
+grid_file = '../../cnrm_uvtq_data/clim_grid.mat';
 
 % Scenario to use after the historical period
 scenario = 'ssp585';
@@ -16,7 +18,7 @@ historical_end_year = 2014;
 
 % Year range
 startYear = 1950;
-endYear = 1950;
+endYear = 2100;
 
 % Number of steps per year (e.g., 365 for daily data)
 nsteps = 365;
@@ -34,14 +36,13 @@ n_ens = mem_end - mem_start + 1;
 n_years = endYear - startYear + 1;
 
 % File naming conventions
-filehead_p = strcat(scenario,'_Ref_');
-filehead_f = strcat(scenario,'F_Ref_');
+filehead_p = strcat(upper(scenario),'_Ref_');
+filehead_f = strcat(upper(scenario),'F_Ref_');
 
 % Climatological mean file
-file_clim_mean = strcat(folder_clim,'MPI_surface_Clim_Mean_Year_1950_2100_240x120_k4.nc');
+file_clim_mean = strcat(folder_clim,'CNRM_surface_Clim_Mean_Year_1950_2100_240x120_k4.nc');
 
-% Grid file containing variables: lon, lat
-grid_file = '../../data/clim_grid.mat';
+
 
 %% Validation and setup
 
@@ -77,17 +78,16 @@ param.n_lat = n_lat;
 
 if(write_fluc)
     % Load climatological means from the computed file
-    clim_file_path = fullfile(folder_clim, file_clim_mean);
-    if(~isfile(clim_file_path))
-        error('Climatological mean file not found: %s\nPlease run clim_mean_compute.m first.', clim_file_path);
+    if(~isfile(file_clim_mean))
+        error('Climatological mean file not found: %s\nPlease run clim_mean_compute.m first.', file_clim_mean);
     end
     
-    U_mean = ncread(clim_file_path,'U_mean');
-    V_mean = ncread(clim_file_path,'V_mean');
-    T_mean = ncread(clim_file_path,'T_mean');
-    Q_mean = ncread(clim_file_path,'Q_mean');
+    U_mean = ncread(file_clim_mean,'U_mean');
+    V_mean = ncread(file_clim_mean,'V_mean');
+    T_mean = ncread(file_clim_mean,'T_mean');
+    Q_mean = ncread(file_clim_mean,'Q_mean');
     
-    fprintf('Loaded climatological means from: %s\n', clim_file_path);
+    fprintf('Loaded climatological means from: %s\n', file_clim_mean);
 end
 
 %% Main processing loop
@@ -117,10 +117,10 @@ for l = mem_start:mem_end
         param.member = strcat('r',num2str(l,'%d'),'i1p1f1');
         
         % Load data for current year
-        U = loaddata_MPI_wrapper(currentYear,'U',param);
-        V = loaddata_MPI_wrapper(currentYear,'V',param);
-        T = loaddata_MPI_wrapper(currentYear,'T',param);
-        Q = loaddata_MPI_wrapper(currentYear,'Q',param);
+        U = loaddata_CNRM_wrapper(currentYear,'U',param);
+        V = loaddata_CNRM_wrapper(currentYear,'V',param);
+        T = loaddata_CNRM_wrapper(currentYear,'T',param);
+        Q = loaddata_CNRM_wrapper(currentYear,'Q',param);
         
         %% Output fluctuations as netcdf file
         if(write_fluc)

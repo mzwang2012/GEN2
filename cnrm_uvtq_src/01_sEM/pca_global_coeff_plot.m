@@ -21,9 +21,9 @@ lambda = lambda / (nsteps*n_years);
 
 coeff_var = var(coeff_combined,0,1)';
 
-error = coeff_var - lambda;
+error = coeff_var - lambda(1:size(coeff_var,1));
 % print all the elements of error
-disp(error);
+disp(error./coeff_var);
 
 %% Plot the time series of PCA coefficients, mode 1, 2, 10 into one plot
 % set time axis: number of days since 1950

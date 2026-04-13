@@ -5,11 +5,11 @@ clear;
 close all;
 
 % Get batch index from filename for parallel processing
-% currentFile = mfilename;
-% fileIdx = str2num(currentFile(end-1:end));
-% disp(fileIdx);
-fileIdx = 1;
-coeff_scenario = 'historical'; % set to 'historical' first, then 'ssp585'. 
+currentFile = mfilename;
+fileIdx = str2num(currentFile(end-1:end));
+disp(fileIdx);
+% fileIdx = 1;
+coeff_scenario = 'ssp585'; % set to 'historical' first, then 'ssp585'. 
                                 % Store the coefficients as separate files.
                                 % The file name should be like 'coeff_historical_01.mat'
                                 % or 'coeff_ssp585_01.mat'
@@ -17,7 +17,7 @@ coeff_scenario = 'historical'; % set to 'historical' first, then 'ssp585'.
 %% Initialization
 % Mode range to process (can be adjusted for parallel processing)
 mode_offset = 0;  % Offset for parallel processing
-modes_per_batch = 10;  % Number of modes to process in this batch
+modes_per_batch = 50;  % Number of modes to process in this batch
 
 
 % Calculate mode range for this batch
@@ -127,10 +127,10 @@ for l = mem_start:mem_end
         end
         
         % Load data for current year
-        U = loaddata_MPI_wrapper(currentYear,'U',param);
-        V = loaddata_MPI_wrapper(currentYear,'V',param);
-        T = loaddata_MPI_wrapper(currentYear,'T',param);
-        Q = loaddata_MPI_wrapper(currentYear,'Q',param);
+        U = loaddata_CNRM_wrapper(currentYear,'U',param);
+        V = loaddata_CNRM_wrapper(currentYear,'V',param);
+        T = loaddata_CNRM_wrapper(currentYear,'T',param);
+        Q = loaddata_CNRM_wrapper(currentYear,'Q',param);
         
         % Normalize data by subtracting climatological mean and dividing by global standard deviation
         % Apply area weighting for spherical coordinates
@@ -188,3 +188,12 @@ fprintf('Ensemble members: %d-%d (%d members)\n', mem_start, mem_end, n_ens);
 fprintf('Total snapshots: %d\n', n_snaps);
 fprintf('Coefficient array size: %s\n', mat2str(size(coeff)));
 fprintf('Output file: %s\n', outname);
+
+% fprintf('\n=== Sanity check: Compare with lambda ===\n');
+% fprintf('Normalize lambda by: %d\n', (endYear - startYear + 1) * nsteps);
+% lambda_batch = lambda(startMode:endMode) / ((endYear - startYear + 1) * nsteps);
+% coeff_batch = coeff(:,:,1);
+% coeff_var = var(coeff_batch,0,1);
+% error = squeeze(coeff_var) - lambda_batch;
+% disp(max(abs(error)));
+

@@ -7,8 +7,8 @@
 
 % Input/output paths — CNRM-CM6-1-HR data
 folder_raw = '/net/fs06/d3/CMIP6/CNRM-CM6-1-HR/';
-folder_output = '../../cnrm_uvtq_data/pca_global_ens01/'; % PCA modes stored location
-folder_clim = '../../cnrm_uvtq_data/pca_global_ens01/'; % climatological mean stored location
+folder_output = '/net/fs06/d3/mzwang/CNRM_uvtq/rom_output/'; % PCA modes stored location
+folder_clim = '/net/fs06/d3/mzwang/CNRM_uvtq/rom_output/'; % climatological mean stored location
 folder_plot = '../../cnrm_uvtq_figs/'; % figures stored location
 folder_sEM_output = folder_output; % Emulator output stored location
 % output file name
@@ -37,7 +37,7 @@ endYear = 2100;
 nsteps = 365;
 
 % Number of PCA modes kept
-n_mode = 1000;
+n_mode = 500;
 
 % Number of variables
 n_variables = 4;
