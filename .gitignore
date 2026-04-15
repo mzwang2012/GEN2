@@ -22,3 +22,8 @@ cnrm_uvtq_src/01_sEM/slurm_files/
 cnrm_uvtq_src/02_nudge/slurm_files/
 cnrm_uvtq_src/03_debias/normalize/slurm_files/
 cnrm_uvtq_data/pca_global_ens01/
+mpi_pr_src/01_sEM/slurm_files/
+mpi_pr_src/02_nudge/slurm_files/
+mpi_pr_src/03_debias/normalize/slurm_files/
+mpi_pr_src/03_debias/normalize_50modes/slurm_files/
+mpi_pr_data/pca_global_ens01/
