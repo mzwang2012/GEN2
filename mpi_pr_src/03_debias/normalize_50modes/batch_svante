@@ -1,0 +1,28 @@
+#!/bin/bash
+#SBATCH --job-name=tau96
+#SBATCH -o slurm_files/stdout.%j
+#SBATCH -e slurm_files/stderr.%j
+#SBATCH --time=48:00:00
+#SBATCH --partition=edr
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=8
+##SBATCH --mem=120GB
+
+source /etc/profile.d/modules.sh
+
+module load matlab/2023a
+
+date
+##matlab -nodisplay -nosplash -nodesktop -r "clim_mean_compute"
+##matlab -nodisplay -nosplash -nodesktop -r "pca_global_uvtq"
+##matlab -nodisplay -nosplash -nodesktop -r "nc_global_tas_mean"
+##matlab -nodisplay -nosplash -nodesktop -r "pca_global_uvtq_coeff_ssp585_40"
+##matlab -nodisplay -nosplash -nodesktop -r "coeff_to_full_field_151"
+##matlab -nodisplay -nosplash -nodesktop -r "stats_global_coarse_rom_10"
+##matlab -nodisplay -nosplash -nodesktop -r "emulation_nudge"
+matlab -nodisplay -nosplash -nodesktop -r "nc_to_hdf5"
+matlab -nodisplay -nosplash -nodesktop -r "normalize_train"
+matlab -nodisplay -nosplash -nodesktop -r "verify_normalize"
+##matlab -nodisplay -nosplash -nodesktop -r "nc_to_hdf5_loop"
+##matlab -nodisplay -nosplash -nodesktop -r "normalize_test_loop"
+date

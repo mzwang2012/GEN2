@@ -1,0 +1,169 @@
+%% Compute PCA coefficients for U, V, T, Q data projected onto PCA modes
+% Projects CMIP6 data onto pre-computed PCA modes to obtain time series coefficients
+% Assumes PCA modes have been computed using pca_global_mode_compute.m
+clear;
+close all;
+
+% Get batch index from filename for parallel processing
+currentFile = mfilename;
+fileIdx = str2num(currentFile(end-1:end));
+disp(fileIdx);
+% fileIdx = 1;
+coeff_scenario = 'historical'; % set to 'historical' first, then 'ssp585'. 
+                                % Store the coefficients as separate files.
+                                % The file name should be like 'coeff_historical_01.mat'
+                                % or 'coeff_ssp585_01.mat'
+
+%% Initialization
+% Mode range to process (can be adjusted for parallel processing)
+mode_offset = 0;  % Offset for parallel processing
+modes_per_batch = 50;  % Number of modes to process in this batch
+
+
+% Calculate mode range for this batch
+startMode = (fileIdx - mode_offset - 1) * modes_per_batch + 1;
+endMode = (fileIdx - mode_offset) * modes_per_batch;
+
+fprintf('Processing modes %d to %d (batch %d)\n', startMode, endMode, fileIdx);
+
+%% Load parameters from input_params.m
+run('input_params.m');
+
+%% set coeff_startYear and coeff_endYear, depending on the scenario
+if(strcmp(coeff_scenario,'historical'))
+    coeff_startYear = startYear;
+    coeff_endYear = historical_end_year;
+else
+    coeff_startYear = historical_end_year + 1;
+    coeff_endYear = endYear;
+end
+
+%% Derived values
+n_ens = mem_end - mem_start + 1;
+n_years = coeff_endYear - coeff_startYear + 1;
+n_snaps = n_years * nsteps;
+
+% Validate mode range
+if startMode < 1 || endMode > n_mode
+    error('Mode range %d-%d is invalid. Available modes: 1-%d', startMode, endMode, n_mode);
+end
+
+fprintf('Processing %d years (%d-%d), %d ensemble members, modes %d-%d\n', ...
+    n_years, coeff_startYear, coeff_endYear, n_ens, startMode, endMode);
+
+%% Load coordinates and setup
+load(grid_file);
+n_lon = length(lon);
+n_lat = length(lat);
+param.n_lon = n_lon;
+param.n_lat = n_lat;
+
+% Create area weighting matrix for spherical coordinates
+S_vec = sqrt(sin((90 - lat)/180*pi));
+S_mat = repmat(reshape(S_vec,[1,n_lat]),[n_lon,1]);
+
+%% Load climatological means and PCA modes
+fprintf('Loading climatological means and PCA modes...\n');
+
+% Load climatological means and global standard deviations
+if(~isfile(file_clim_mean))
+    error('Climatological mean file not found: %s\nPlease run clim_mean_compute.m first.', file_clim_mean);
+end
+
+R_mean = ncread(file_clim_mean,'R_mean');
+R_glb_std = ncread(file_clim_mean,'R_glb_std');
+
+% Load PCA modes
+if(~isfile(file_mode))
+    error('PCA mode file not found: %s\nPlease run pca_global_mode_compute.m first.', file_mode);
+end
+
+load(file_mode, 'lambda', 'mode_R', 'n_mode');
+% VERY IMPORTANT!!!!!!!!!!!!!
+disp('multiply mode shapes by S_mat');
+mode_R = mode_R .* S_mat;
+
+% Validate mode range against available modes
+if endMode > n_mode
+    error('Requested mode range %d-%d exceeds available modes (1-%d)', startMode, endMode, n_mode);
+end
+
+fprintf('Successfully loaded %d PCA modes\n', n_mode);
+
+%% Initialize coefficient array
+n_modes_batch = endMode - startMode + 1;
+coeff = zeros(n_snaps, n_modes_batch, n_ens);
+
+fprintf('Initialized coefficient array: %d snapshots × %d modes × %d ensemble members\n', ...
+    n_snaps, n_modes_batch, n_ens);
+
+%% Project CMIP6 data onto PCA modes
+fprintf('Starting projection of data onto PCA modes...\n');
+
+for l = mem_start:mem_end
+    fprintf('Processing ensemble member %d/%d\n', l, mem_end);
+    
+    % Set ensemble member identifier
+    param.member = strcat('r',num2str(l,'%d'),'i1p1f1');
+    
+    for k = 1:n_years
+        currentYear = coeff_startYear + k - 1;
+        fprintf('  Processing year %d (%d/%d)\n', currentYear, k, n_years);
+        
+        % Set scenario for data loading
+        if(currentYear <= historical_end_year)
+            param.scenario = 'historical';
+        else
+            param.scenario = scenario;
+        end
+        
+        % Load data for current year
+        R = loaddata_MPI_wrapper(currentYear,'R',param);
+        R_norm = (R - R_mean) / R_glb_std .* S_mat;
+        
+        % Project each time step onto PCA modes
+        for j = startMode:endMode
+            jndx = j - startMode + 1;
+            
+            for i = 1:nsteps
+                indx = nsteps * (k-1) + i;
+                
+                % Compute projections for each variable
+                proj_R = sum(R_norm(:,:,i) .* mode_R(:,:,j), 'all');
+                
+                % Store combined projection coefficient
+                coeff(indx, jndx, l) = proj_R;
+            end
+        end
+        
+        % Clear year-specific data to free memory
+        clear R R_norm;
+    end
+end
+
+%% Save results
+fprintf('Saving results...\n');
+
+% Ensure output directory exists
+if(~exist(folder_output,'dir'))
+    mkdir(folder_output);
+end
+
+% Create output filename
+outname = fullfile(folder_output, sprintf('coeff_%s_%02d.mat', coeff_scenario, fileIdx));
+
+% Save results with metadata
+save(outname, 'coeff_startYear', 'coeff_endYear', 'startMode', 'endMode', 'coeff', ...
+    'coeff_scenario', 'mem_start', 'mem_end', 'n_mode', 'lambda', 'fileIdx', '-v7.3');
+
+fprintf('Results saved to: %s\n', outname);
+fprintf('Processing completed successfully!\n');
+
+%% Summary statistics
+fprintf('\n=== Summary ===\n');
+fprintf('Mode range processed: %d-%d\n', startMode, endMode);
+fprintf('Years processed: %d-%d (%d years)\n', coeff_startYear, coeff_endYear, n_years);
+fprintf('Ensemble members: %d-%d (%d members)\n', mem_start, mem_end, n_ens);
+fprintf('Total snapshots: %d\n', n_snaps);
+fprintf('Coefficient array size: %s\n', mat2str(size(coeff)));
+fprintf('Output file: %s\n', outname);

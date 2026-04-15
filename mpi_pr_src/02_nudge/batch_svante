@@ -1,0 +1,31 @@
+#!/bin/bash
+#SBATCH --job-name=nc_151
+#SBATCH -o slurm_files/stdout.%j
+#SBATCH -e slurm_files/stderr.%j
+#SBATCH --time=48:00:00
+#SBATCH --partition=edr
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=4
+##SBATCH --mem=120GB
+
+source /etc/profile.d/modules.sh
+
+module load matlab/2023a
+
+date
+##matlab -nodisplay -nosplash -nodesktop -r "clim_mean_compute"
+##matlab -nodisplay -nosplash -nodesktop -r "pca_global_uvtq"
+##matlab -nodisplay -nosplash -nodesktop -r "test_nudge_equivalence"
+##matlab -nodisplay -nosplash -nodesktop -r "emulation_nudge"
+##matlab -nodisplay -nosplash -nodesktop -r "coeff_to_full_field_151"
+matlab -nodisplay -nosplash -nodesktop -r "Lnudge_fullyear"
+##matlab -nodisplay -nosplash -nodesktop -r "Lnudge_plot"
+##matlab -nodisplay -nosplash -nodesktop -r "stats_global_coarse_rom_10"
+##matlab -nodisplay -nosplash -nodesktop -r "emulation_nudge"
+##matlab -nodisplay -nosplash -nodesktop -r "ML_rom_training"
+##matlab -nodisplay -nosplash -nodesktop -r "stats_global_coarse_rom_10"
+##matlab -nodisplay -nosplash -nodesktop -r "stats_global_coarse"
+##matlab -nodisplay -nosplash -nodesktop -r "download_global_365_Tmx"
+##matlab -nodisplay -nosplash -nodesktop -r "pdf_local_rom_500modes_1"
+##matlab -nodisplay -nosplash -nodesktop -r "pdf_extract_sample_rom_mrlz_10"
+date
