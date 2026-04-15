@@ -22,7 +22,7 @@ run('input_params.m');
 % Emulator configuration
 maxlag = 5;                                  % Maximum lag for correlation analysis. Unit: days
 scenario_train = scenario;                   % Scenario for training data  
-scenario_pred = 'ssp585';                    % Scenario for prediction
+scenario_pred = 'ssp126';                    % Scenario for prediction
 n_ens_train = mem_end - mem_start + 1;       % Ensemble member used for training
 n_ens_pred = 1;                              % Total number of ensemble members to process
 n_mode_per_file = 50;                        % Number of modes per file
@@ -43,8 +43,6 @@ if(strcmp(scenario_pred,scenario_train))
 else
     file_tas_sspnew = strcat(scenario_pred,'_tas_mean.mat');
 end
-
-%% STOPPED HERE
 
 %% Derived values and validation
 
@@ -141,10 +139,20 @@ end
 load(file_tas_ssp,'T_glb_mean');
 tas_ssp585 = T_glb_mean;
 
+% Load testing temperature data
+file_tas_sspnew = fullfile(folder_global_stats, file_tas_sspnew);
+if(~isfile(file_tas_sspnew))
+    error('Testing temperature file not found: %s', file_tas_sspnew);
+end
+load(file_tas_sspnew,'T_glb_mean');
+tas_sspnew = T_glb_mean;
+
 % Prepare training temperature data
 T_glb_train = [tas_historical(:, n_ens_train); tas_ssp585(:, n_ens_train)];
+T_glb_test = [tas_historical(:, n_ens_pred); tas_sspnew(:, n_ens_pred)];
 
 fprintf('Temperature data loaded: %d days for training member %d\n', length(T_glb_train), n_ens_train);
+fprintf('Temperature data loaded: %d days for testing member %d\n', length(T_glb_test), n_ens_pred);
 
 %% Perform ROM emulation for each ensemble member
 fprintf('\nStarting ROM emulation...\n');
@@ -157,7 +165,7 @@ for l = 1:n_ens_pred
     rng(1);
     
     % Prepare test temperature data for current ensemble member
-    T_glb_test = [tas_historical(:, l); tas_ssp585(:, l)];
+    T_glb_test = [tas_historical(:, l); tas_sspnew(:, l)];
     
     % Perform ROM prediction
     fprintf('  Running ROM prediction...\n');
@@ -169,10 +177,10 @@ for l = 1:n_ens_pred
     
     % Save results
     file_output = fullfile(folder_sEM_output, sprintf('coeff_cr_lag%03d_%dmodes_%s_mem%03d.mat', ...
-                                                      maxlag, n_mode, scenario, l));
+                                                      maxlag, n_mode, scenario_pred, l));
     
     save(file_output, 'coeff_cr', 'startYear', 'endYear', ...
-         'maxlag', 'scenario', 'n_ens_train', 'n_mode', 'l', 'elapsed_time', '-v7.3');
+         'maxlag', 'scenario_pred', 'n_ens_train', 'n_mode', 'l', 'elapsed_time', '-v7.3');
     
     fprintf('  Results saved to: %s\n', file_output);
     

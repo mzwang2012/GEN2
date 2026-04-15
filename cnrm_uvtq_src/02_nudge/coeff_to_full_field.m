@@ -22,7 +22,7 @@ tau = 0.25;                                     % Nudging time scale. Unit: day
 tau_hrs = tau * 24;
 maxlag = 5;                                  % Maximum lag. Unit: days
 
-opt = 'nu';                                  % choose cr, nu, or rd
+opt = 'cr';                                  % choose cr, nu, or rd
 
 write_prim = false;                          % true for writing primitive variable
 write_fluc = true;                           % true for writing fluctuations
@@ -49,11 +49,11 @@ coeff_full = zeros(n_years*nsteps,n_mode);
 
 l = mem;
 if(strcmp(opt,'cr'))
-    filename = strcat(folder_sEM_output,'coeff_cr_lag',num2str(maxlag,'%03d'),'_',num2str(n_mode,'%d'),'modes_',scenario,'_mem',num2str(l,'%02d'),'.mat');
+    filename = strcat(folder_sEM_output,'coeff_cr_lag',num2str(maxlag,'%03d'),'_',num2str(n_mode,'%d'),'modes_',scenario,'_mem',num2str(l,'%03d'),'.mat');
     load(filename,'coeff_cr');
     coeff_full = coeff_cr;
 elseif(strcmp(opt,'nu'))
-    filename = strcat(folder_sEM_output,'coeff_nu_lag',num2str(maxlag,'%03d'),'_tau',num2str(tau,'%.2f'),'_',num2str(n_mode,'%d'),'modes_',scenario,'_mem',num2str(l,'%02d'),'.mat');
+    filename = strcat(folder_sEM_output,'coeff_nu_lag',num2str(maxlag,'%03d'),'_tau',num2str(tau,'%.2f'),'_',num2str(n_mode,'%d'),'modes_',scenario,'_mem',num2str(l,'%03d'),'.mat');
     load(filename,'coeff_nu');
     coeff_full = coeff_nu;
 end

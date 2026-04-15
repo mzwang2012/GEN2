@@ -23,7 +23,7 @@ mem_start = 1;
 mem_end = 1;
 
 % Scenario to use after the historical period
-scenario = 'ssp585';
+scenario = 'ssp126';
 
 % Historical period end year (inclusive)
 historical_end_year = 2014;

@@ -6,8 +6,8 @@ import os
 script_file = 'batch_svante'
 source_file_base = 'coeff_to_full_field.m'
 
-#for i in range(61, 152):
-for i in range(1, 152):
+for i in range(61, 152):
+#for i in range(1, 152):
     print(i)
 
     # Convert 'i' to a two-digit string with leading zeros
