@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=tau96
+#SBATCH --job-name=cnrm
 #SBATCH -o slurm_files/stdout.%j
 #SBATCH -e slurm_files/stderr.%j
 #SBATCH --time=48:00:00
@@ -24,5 +24,6 @@ date
 ##matlab -nodisplay -nosplash -nodesktop -r "normalize_train"
 ##matlab -nodisplay -nosplash -nodesktop -r "verify_normalize"
 ##matlab -nodisplay -nosplash -nodesktop -r "nc_to_hdf5_loop"
-matlab -nodisplay -nosplash -nodesktop -r "normalize_test_loop"
+##matlab -nodisplay -nosplash -nodesktop -r "normalize_test_loop"
+matlab -nodisplay -nosplash -nodesktop -r "hdf5_to_nc_loop"
 date

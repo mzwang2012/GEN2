@@ -14,12 +14,12 @@ opt = 2;  % 0 for computing mean and std, and store them
 
 % Keep nudge and scenario local (may differ from training)
 nudge = 'cr';
-scenario = 'ssp585';
+scenario = 'ssp126';
 
 fileid_train = '1.2_2.0_0.0_0.0';
 alpha = '1.2';
 
-hdf5_startYear = 1950;
+hdf5_startYear = 2010;
 hdf5_endYear = 2099;
 hdf5_skipYear = 10;
 mem_start = 1;

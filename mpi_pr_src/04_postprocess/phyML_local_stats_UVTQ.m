@@ -1,6 +1,6 @@
 %% Compute local statistics (mean, std, skewness, kurtosis, quantiles)
 % for U, V, T, Q variables
-clear;
+clearvars -except opt;
 close all;
 
 % Load shared parameters
@@ -10,10 +10,12 @@ run('input_params.m');
 %   'rd'   - reference (reanalysis-driven) data
 %   'cr'   - free-running data
 %   'rnu'  - spectrally-corrected nudged data
-%   'lsnu' - large-scale nudged data
-%   'lqnu' - large-scale + Q nudged data
-%   'dm'   - diffusion model (ML-generated) data
-opt = 'dm';
+%   'lsnu' - local mean-scale nudged data
+%   'lqnu' - local mean-scale + Q nudged data
+%   'lsdm' - large-scale diffusion model data (ML-generated)
+if ~exist('opt','var')
+    opt = 'lsdm';
+end
 
 %% Derived quantities
 n_ens = mem_end - mem_start + 1;

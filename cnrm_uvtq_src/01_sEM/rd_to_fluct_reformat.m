@@ -11,13 +11,13 @@ folder_clim = '/net/fs06/d3/mzwang/CNRM_uvtq/rom_output/'; % climatological mean
 grid_file = '../../cnrm_uvtq_data/clim_grid.mat';
 
 % Scenario to use after the historical period
-scenario = 'ssp585';
+scenario = 'ssp126';
 
 % Historical period end year (inclusive)
 historical_end_year = 2014;
 
 % Year range
-startYear = 1950;
+startYear = 2010;
 endYear = 2100;
 
 % Number of steps per year (e.g., 365 for daily data)

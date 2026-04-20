@@ -22,7 +22,8 @@ date
 ##matlab -nodisplay -nosplash -nodesktop -r "emulation_nudge"
 ##matlab -nodisplay -nosplash -nodesktop -r "nc_to_hdf5"
 ##matlab -nodisplay -nosplash -nodesktop -r "normalize_train"
-matlab -nodisplay -nosplash -nodesktop -r "verify_normalize"
+##matlab -nodisplay -nosplash -nodesktop -r "verify_normalize"
 ##matlab -nodisplay -nosplash -nodesktop -r "nc_to_hdf5_loop"
 ##matlab -nodisplay -nosplash -nodesktop -r "normalize_test_loop"
+matlab -nodisplay -nosplash -nodesktop -r "hdf5_to_nc_loop"
 date

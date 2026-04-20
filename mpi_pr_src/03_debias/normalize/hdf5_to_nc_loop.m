@@ -8,7 +8,7 @@ run('input_params.m');
 
 % Override nudge/scenario locally (may differ from training)
 nudge = 'cr';
-scenario = 'ssp370';
+scenario = 'ssp585';
 
 %% Loop-specific parameters (override startYear, endYear, member from input_params)
 hdf5_startYear = 2090;
@@ -99,7 +99,7 @@ for member = mem_start:mem_end
             mean_ml = mean(data_ml, [1,2,4]);
             std_ml = std(data_ml, [], [1,2,4]);
             max_ml = max(abs(data_ml - mean_ml), [], [1,2]);
-            t_remove = find(squeeze(max_ml(:,:,4,:)) > 15*std_ml(4));
+            t_remove = find(squeeze(max_ml(:,:,1,:)) > 150*std_ml(1));
             disp('Some snapshots have extremely large values, removing them...');
             disp(t_remove);
             for k = 1:numel(t_remove)
@@ -111,14 +111,8 @@ for member = mem_start:mem_end
         end
 
         disp(size(data_ml));
-        U = squeeze(data_ml(:,:,1,:));
-        V = squeeze(data_ml(:,:,2,:));
-        T = squeeze(data_ml(:,:,3,:));
-        Q = squeeze(data_ml(:,:,4,:));
-        U = U*(2*glb_std(1)) + glb_mean(1);
-        V = V*(2*glb_std(2)) + glb_mean(2);
-        T = T*(2*glb_std(3)) + glb_mean(3);
-        Q = Q*(2*glb_std(4)) + glb_mean(4);
+        R = squeeze(data_ml(:,:,1,:));
+        R = R*(2*glb_std(1)) + glb_mean(1);
 
         if(strcmp(nudge, 'cr'))
             file_output = strcat(folder_output, upper(scenario), '/', ...
@@ -135,14 +129,8 @@ for member = mem_start:mem_end
         ncwrite(file_output, 'lon_struct', lon_struct);
         nccreate(file_output, 't_remove', 'Dimensions', {"Nt",numel(t_remove)});
         ncwrite(file_output, 't_remove', t_remove);
-        nccreate(file_output, 'U', 'Dimensions', {"Nlon",n_lon,"Nlat",n_lat,"time",nsteps});
-        ncwrite(file_output, 'U', U);
-        nccreate(file_output, 'V', 'Dimensions', {"Nlon",n_lon,"Nlat",n_lat,"time",nsteps});
-        ncwrite(file_output, 'V', V);
-        nccreate(file_output, 'T', 'Dimensions', {"Nlon",n_lon,"Nlat",n_lat,"time",nsteps});
-        ncwrite(file_output, 'T', T);
-        nccreate(file_output, 'Q', 'Dimensions', {"Nlon",n_lon,"Nlat",n_lat,"time",nsteps});
-        ncwrite(file_output, 'Q', Q);
+        nccreate(file_output, 'R', 'Dimensions', {"Nlon",n_lon,"Nlat",n_lat,"time",nsteps});
+        ncwrite(file_output, 'R', R);
 
         n_snap = n_snap + nsteps;
 

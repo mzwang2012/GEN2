@@ -8,14 +8,14 @@ run('input_params.m');
 
 % Override nudge/scenario locally (may differ from training)
 nudge = 'cr';
-scenario = 'ssp370';
+scenario = 'ssp585';
 
 %% Loop-specific parameters (override startYear, endYear, member from input_params)
-hdf5_startYear = 2090;
-hdf5_endYear = 2099;
+hdf5_startYear = 2010;
+hdf5_endYear = 2089;
 hdf5_skipYear = 10;
 mem_start = 1;
-mem_end = 10;
+mem_end = 1;
 
 %% Script-specific parameters
 alpha = '1.2';

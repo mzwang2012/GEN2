@@ -4,7 +4,7 @@ function data_fullyear = loaddata_sEM(opt, path, folder_dm, year_read, variable,
 %   data_fullyear = loaddata_sEM(opt, path, folder_dm, year_read, variable, param)
 %
 %   Inputs:
-%     opt        - data type: 'rd', 'cr', 'rnu', 'lsnu', 'lqnu', 'dm'
+%     opt        - data type: 'rd', 'cr', 'rnu', 'lsnu', 'lqnu', 'dm', 'lsdm'
 %     path       - root data directory (folder_parent)
 %     folder_dm  - ML output subfolder (only used when opt == 'dm')
 %     year_read  - year to read
@@ -19,12 +19,12 @@ function data_fullyear = loaddata_sEM(opt, path, folder_dm, year_read, variable,
     member   = param.member;
 
     if(strcmp(opt,'rd'))
-        file_input = strcat(path, 'nudging_data_UVTQ/', scenario, '/', ...
+        file_input = strcat(path, 'nudging_data_R/', scenario, '/', ...
             scenario, 'F_Ref_Level71_Year', num2str(year_read,'%d'), ...
             '_240x120_k4_r', num2str(member,'%02d'), '.nc');
 
     elseif(strcmp(opt,'cr'))
-        file_input = strcat(path, 'nudging_data_UVTQ/', scenario, '/', ...
+        file_input = strcat(path, 'nudging_data_R/', scenario, '/', ...
             scenario, 'F_Free_Level71_Year', num2str(year_read,'%d'), ...
             '_240x120_k4_r', num2str(member,'%02d'), '.nc');
 
@@ -46,13 +46,13 @@ function data_fullyear = loaddata_sEM(opt, path, folder_dm, year_read, variable,
             scenario, 'F_LQnudged_Tau', num2str(tau,'%02d'), '_Level71_Year', ...
             num2str(year_read,'%d'), '_240x120_k4_r', num2str(member,'%02d'), '.nc');
 
-    elseif(strcmp(opt,'dm'))
+    elseif(strcmp(opt,'dm') || strcmp(opt,'lsdm'))
         file_input = strcat(path, 'DM_Results/', folder_dm, scenario, '/', ...
             scenario, 'F_FreeML_Level71_Year', num2str(year_read,'%d'), ...
             '_240x120_k4_Tau', num2str(tau,'%02d'), '_r', num2str(member,'%02d'), '.nc');
 
     else
-        error('Unknown opt: %s. Valid options: rd, cr, rnu, lsnu, lqnu, dm', opt);
+        error('Unknown opt: %s. Valid options: rd, cr, rnu, lsnu, lqnu, dm, lsdm', opt);
     end
 
     data_fullyear = ncread(file_input, variable);

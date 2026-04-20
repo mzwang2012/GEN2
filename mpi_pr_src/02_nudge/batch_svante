@@ -2,7 +2,7 @@
 #SBATCH --job-name=nc_151
 #SBATCH -o slurm_files/stdout.%j
 #SBATCH -e slurm_files/stderr.%j
-#SBATCH --time=48:00:00
+#SBATCH --time=6:00:00
 #SBATCH --partition=edr
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=4
@@ -17,8 +17,8 @@ date
 ##matlab -nodisplay -nosplash -nodesktop -r "pca_global_uvtq"
 ##matlab -nodisplay -nosplash -nodesktop -r "test_nudge_equivalence"
 ##matlab -nodisplay -nosplash -nodesktop -r "emulation_nudge"
-##matlab -nodisplay -nosplash -nodesktop -r "coeff_to_full_field_151"
-matlab -nodisplay -nosplash -nodesktop -r "Lnudge_fullyear"
+matlab -nodisplay -nosplash -nodesktop -r "coeff_to_full_field_151"
+##matlab -nodisplay -nosplash -nodesktop -r "Lnudge_fullyear"
 ##matlab -nodisplay -nosplash -nodesktop -r "Lnudge_plot"
 ##matlab -nodisplay -nosplash -nodesktop -r "stats_global_coarse_rom_10"
 ##matlab -nodisplay -nosplash -nodesktop -r "emulation_nudge"

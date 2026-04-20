@@ -4,6 +4,8 @@
 % pca_global_coeff_compute.m
 % emulation_rom.m
 
+% Number of PCA modes kept
+n_mode = 50;
 
 % Input/output paths — CNRM-CM6-1-HR data
 %folder_raw = '/net/fs06/d3/lutjens/bc3/data/raw/CMIP6/MPI-ESM1-2-LR/';
@@ -35,9 +37,6 @@ endYear = 2100;
 
 % Number of steps per year (e.g., 365 for daily data)
 nsteps = 365;
-
-% Number of PCA modes kept
-n_mode = 500;
 
 % Number of variables
 n_variables = 1;

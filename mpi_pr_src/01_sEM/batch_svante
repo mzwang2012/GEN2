@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=rom
+#SBATCH --job-name=prRef
 #SBATCH -o slurm_files/stdout.%j
 #SBATCH -e slurm_files/stderr.%j
 #SBATCH --time=6:00:00

@@ -24,8 +24,8 @@ endYear = 2100;
 nsteps = 365;
 
 % Ensemble member to process
-mem_start = 1;
-mem_end = 1;
+mem_start = 2;
+mem_end = 10;
 
 % Output options
 write_prim = false; % true for writing primitive variables

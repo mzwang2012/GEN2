@@ -28,6 +28,8 @@ mpi_pr_src/03_debias/normalize/slurm_files/
 mpi_pr_src/03_debias/normalize_50modes/slurm_files/
 mpi_pr_src/04_postprocess/slurm_files/
 mpi_pr_src/05_plot/slurm_files/
+mpi_pr_data/stats_fluct/
+mpi_pr_data/stats/
 mpi_pr_data/pca_global_ens01/
 cnrm_uvtq_src/04_postprocess/slurm_files/
 cnrm_uvtq_src/05_plot/slurm_files/

@@ -1,0 +1,24 @@
+#!/bin/bash
+#SBATCH --job-name=post
+#SBATCH -o slurm_files/stdout.%j
+#SBATCH -e slurm_files/stderr.%j
+#SBATCH --time=48:00:00
+#SBATCH --partition=fdr
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=4
+##SBATCH --mem=120GB
+
+source /etc/profile.d/modules.sh
+
+module load matlab/2023a
+
+date
+##matlab -nodisplay -nosplash -nodesktop -r "clim_mean_compute"
+##matlab -nodisplay -nosplash -nodesktop -r "pca_global_uvtq"
+##matlab -nodisplay -nosplash -nodesktop -r "nc_global_tas_mean"
+##matlab -nodisplay -nosplash -nodesktop -r "pca_global_uvtq_coeff_ssp585_40"
+##matlab -nodisplay -nosplash -nodesktop -r "coeff_to_full_field_151"
+##matlab -nodisplay -nosplash -nodesktop -r "phyML_local_stats_UVTQ"
+##matlab -nodisplay -nosplash -nodesktop -r "plot_error_vs_tau"
+matlab -nodisplay -nosplash -nodesktop -r "plot_glb_err_time_all"
+date

@@ -27,9 +27,9 @@ data_1.2_2.0_gamma_delta
 
     gamma >= 1.0: Reference & Free-running data
     gamma: 1.x, SSP585
-           2.x, SSP126
+           2.x, SSP370
            3.x, SSP245
-           4.x, SSP370
+           4.x, SSP126
            x.0, r1
            x.1, r2
            x.2, r3
